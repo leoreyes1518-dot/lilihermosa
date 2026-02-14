@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta de San Valentín</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family: 'Georgia', serif;
+    overflow:hidden;
+}
+
+/* Sobre */
+.sobre{
+    position:relative;
+    width:320px;
+    height:220px;
+    background:#ff4d6d;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:transform 0.5s;
+}
+
+.sobre:hover{
+    transform:scale(1.05);
+}
+
+/* Tapa */
+.tapa{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff3366;
+    clip-path:polygon(0 0, 50% 60%, 100% 0);
+    transform-origin:top;
+    transition:transform 1s;
+}
+
+/* Carta */
+.carta{
+    position:absolute;
+    width:300px;
+    height:380px;
+    background:white;
+    border-radius:10px;
+    top:20px;
+    left:10px;
+    padding:20px;
+    box-sizing:border-box;
+    transform:translateY(120px);
+    transition:transform 1s;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    overflow:auto;
+}
+
+.carta h2{
+    color:#ff3366;
+    text-align:center;
+}
+
+.carta p{
+    color:#444;
+    font-size:15px;
+    line-height:1.5;
+}
+
+/* Animación cuando está abierta */
+.abierto .tapa{
+    transform:rotateX(180deg);
+}
+
+.abierto .carta{
+    transform:translateY(-160px);
+}
+
+/* Corazones flotando */
+.corazon{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:flotar 5s linear infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(100vh); opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+
+footer{
+    position:absolute;
+    bottom:10px;
+    color:white;
+    font-size:14px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Música de fondo -->
+<audio controls autoplay loop>
+    <source src="musica.mp3.mpeg">
+</audio>
+
+<div class="sobre" onclick="abrirCarta()">
+    <div class="tapa"></div>
+    <div class="carta">
+        <h2>💖 Feliz San Valentín 💖</h2>
+        <p>
+            Lili Martinez Martinez eres mi todo eres lo que mas amooo con todo mi ser eres de verdad que mi felicidad hermosa disfruto de cada momento a tu lado soy demasiado pero demasiado afortunado de tenerte amorcito de mi vida muchas gracias por todo ggracias por poder ser tu novio de verdad hermosa que lo que mas deseoen el mundo es poder casarme con tigo
+            quiero estar contigo el resto de mi vida hermosa te amooo Me encanta cada parte de ti hermosa de verdad te lo juro me encanta tu cabello hermoso me encantan tus ojos preciosos me encantan tus cejas hermosa me encantas amorcito de verdad que me encantas 
+        </p>
+        <p>
+            Gracias por cada momento a tu laod te amo hermosa.
+            Que este 14 de febrero sea solo uno de muchos más juntos.
+        </p>
+        <p style="text-align:center; font-size:18px;">Con mucho amor Leito el pro ❤️</p>
+    </div>
+</div>
+
+<footer>Haz clic en el sobre 💌</footer>
+
+<script>
+function abrirCarta(){
+    document.querySelector(".sobre").classList.toggle("abierto");
+}
+
+/* Crear corazones flotando */
+function crearCorazon(){
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = (Math.random() * 20 + 10) + "px";
+    corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
